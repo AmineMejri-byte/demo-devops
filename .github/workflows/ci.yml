@@ -27,8 +27,8 @@ jobs:
                        run: >
                               mvn -B clean verify sonar:sonar
                               -Dsonar.host.url=https://sonarcloud.io
-                              -Dsonar.organization=VOTRE-ORGANISATION
-                              -Dsonar.projectKey=VOTRE-ORGANISATION_beestore
+                              -Dsonar.organization=aminemejri-byte
+                              -Dsonar.projectKey=AmineMejri-byte_demo-devops
 
                      - uses: actions/upload-artifact@v4
                        with:
