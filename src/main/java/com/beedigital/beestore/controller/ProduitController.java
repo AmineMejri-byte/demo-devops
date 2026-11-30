@@ -4,14 +4,17 @@ package com.beedigital.beestore.controller;
 import com.beedigital.beestore.dto.ProduitRequestDTO;
 import com.beedigital.beestore.dto.ProduitResponseDTO;
 import com.beedigital.beestore.service.ProduitService;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,27 +42,18 @@ public class ProduitController {
 
         log.info("[CONTROLLER] POST /api/v1/produits");
 
-        // @Valid déclenche la validation AVANT d’appeler le service
-        log.info("[CONTROLLER] POST /api/v1/produits");
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(produitService.creerProduit(requestDTO));
-    }
-
-    @GetMapping
-    @Operation(summary = "Récupérer tous les produits")
-    public ResponseEntity<List<ProduitResponseDTO>> getTousProduits() {
-
-        log.info("[CONTROLLER] GET /api/v1/produits");
-
-        return ResponseEntity.ok(produitService.getTousProduits());
     }
 
     // GET /api/v1/produits
     @GetMapping
     @Operation(summary = "Récupérer tous les produits")
     public ResponseEntity<List<ProduitResponseDTO>> getTousProduits() {
+
         log.info("[CONTROLLER] GET /api/v1/produits");
+
         return ResponseEntity.ok(produitService.getTousProduits());
     }
 
@@ -79,10 +73,6 @@ public class ProduitController {
         return ResponseEntity.ok(produitService.getProduitById(id));
     }
 
-        log.info("[CONTROLLER] GET /api/v1/produits/{}", id);
-        return ResponseEntity.ok(produitService.getProduitById(id));
-    }
-
     // PUT /api/v1/produits/{id}
     @PutMapping("/{id}")
     @Operation(summary = "Modifier un produit existant")
@@ -96,27 +86,16 @@ public class ProduitController {
                 produitService.modifierProduit(id, requestDTO));
     }
 
-    @DeleteMapping("/{id}")
-    @Operation(summary = "Supprimer un produit")
-    public ResponseEntity<Void> supprimerProduit(@PathVariable Long id) {
-
-        log.info("[CONTROLLER] DELETE /api/v1/produits/{}", id);
-
-        produitService.supprimerProduit(id);
-
-        return ResponseEntity.noContent().build();
-    }
-
-        log.info("[CONTROLLER] PUT /api/v1/produits/{}", id);
-        return ResponseEntity.ok(produitService.modifierProduit(id, requestDTO));
-    }
-
     // DELETE /api/v1/produits/{id}
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer un produit")
-    public ResponseEntity<Void> supprimerProduit(@PathVariable Long id) {
+    public ResponseEntity<Void> supprimerProduit(
+            @PathVariable Long id) {
+
         log.info("[CONTROLLER] DELETE /api/v1/produits/{}", id);
+
         produitService.supprimerProduit(id);
+
         return ResponseEntity.noContent().build();
     }
 
@@ -127,12 +106,12 @@ public class ProduitController {
             @RequestParam(required = false) String categorie,
             @RequestParam(required = false) String nom) {
 
-        if (categorie != null) {
+        if (categorie != null && !categorie.isBlank()) {
             return ResponseEntity.ok(
                     produitService.rechercherParCategorie(categorie));
         }
 
-        if (nom != null) {
+        if (nom != null && !nom.isBlank()) {
             return ResponseEntity.ok(
                     produitService.rechercherParNom(nom));
         }
@@ -140,15 +119,15 @@ public class ProduitController {
         return ResponseEntity.ok(produitService.getTousProduits());
     }
 
+    // GET /api/v1/produits/rupture-stock
     @GetMapping("/rupture-stock")
     @Operation(summary = "Récupérer les produits en rupture de stock")
     public ResponseEntity<List<ProduitResponseDTO>>
     getProduitsEnRuptureDeStock() {
 
+        log.info("[CONTROLLER] GET /api/v1/produits/rupture-stock");
+
         return ResponseEntity.ok(
                 produitService.getProduitsEnRuptureDeStock());
     }
-        return ResponseEntity.ok(produitService.getTousProduits());
-    }
-
 }
